@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;1,900&display=swap');
+
+* {
+    font-family: 'Poppins', cursive;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    color: white;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Fondo animado estilo princesas */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 182, 193, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(173, 216, 230, 0.15) 0%, transparent 50%);
+    animation: shimmer 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Estrellitas brillantes */
+body::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 80% 10%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(1px 1px at 33% 80%, white, transparent),
+        radial-gradient(2px 2px at 15% 90%, white, transparent);
+    background-size: 200% 200%;
+    animation: stars-twinkle 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes shimmer {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes stars-twinkle {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ========================================== */
+/* BOTÓN EN FORMA DE CORAZÓN ROJO - MÁS GRANDE */
+/* ========================================== */
+
+.botones {
+    padding: 20px;
+    border: none;
+    background-color: transparent;
+    margin-top: 40px;
+}
+
+.botones a {
+    position: relative;
+    display: inline-block;
+    width: 180px;
+    height: 160px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    cursor: pointer;
+}
+
+/* Crear el corazón con pseudo-elementos - MÁS GRANDE */
+.botones a::before,
+.botones a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 90px;
+    height: 135px;
+    background: linear-gradient(to bottom, #ff0844, #c0392b);
+    border-radius: 90px 90px 0 0;
+    box-shadow: 0 10px 30px rgba(255, 8, 68, 0.6),
+                0 0 40px rgba(255, 8, 68, 0.3);
+}
+
+.botones a::before {
+    left: 90px;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.botones a::after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+.botones a span {
+    position: relative;
+    z-index: 10;
+    color: white;
+    font-size: 1.1rem;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.4;
+    padding: 10px;
+    transform: translateY(-20px);
+}
+
+/* Efecto hover - el corazón crece */
+.botones a:hover {
+    transform: scale(1.15);
+    filter: brightness(1.3);
+}
+
+/* Efecto focus/click - animación de latido */
+.botones a:focus,
+.botones a:active {
+    animation: heartbeat 0.6s ease-in-out;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.2);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    75% {
+        transform: scale(1.25);
+    }
+}
+
+/* ========================================== */
+/* TEXTO DE SALUDO CON ANIMACIÓN BRILLANTE   */
+/* ========================================== */
+
+.greetings {
+    font-size: 2.8rem;
+    font-weight: 900;
+    text-align: center;
+    max-width: 80%;
+    line-height: 1.8;
+    letter-spacing: 2px;
+    word-spacing: 12px;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.greetings > span {
+    animation: glow 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes glow {
+    0%, 100% {
+        color: #ffe6f0;
+        text-shadow: 0 0 10px rgba(255, 182, 193, 0.8), 
+                     0 0 20px rgba(255, 105, 180, 0.5),
+                     0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        color: #fff;
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.9),
+                     0 0 30px rgba(255, 182, 193, 0.6),
+                     0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.greetings > span:nth-child(1) { animation-delay: 0s; }
+.greetings > span:nth-child(2) { animation-delay: 0.2s; }
+.greetings > span:nth-child(3) { animation-delay: 0.4s; }
+.greetings > span:nth-child(4) { animation-delay: 0.6s; }
+.greetings > span:nth-child(5) { animation-delay: 0.8s; }
+.greetings > span:nth-child(6) { animation-delay: 1s; }
+.greetings > span:nth-child(7) { animation-delay: 1.2s; }
+.greetings > span:nth-child(8) { animation-delay: 1.4s; }
+.greetings > span:nth-child(9) { animation-delay: 1.6s; }
+.greetings > span:nth-child(10) { animation-delay: 1.8s; }
+
+/* ========================================== */
+/* DESCRIPCIÓN                                */
+/* ========================================== */
+
+.description {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+    font-weight: 500;
+}
+
+/* ========================================== */
+/* RESPONSIVE - MÓVILES                       */
+/* ========================================== */
+
+@media screen and (max-width: 574px) {
+    .greetings {
+        display: block;
+        font-size: 1.8rem;
+        font-weight: 800;
+        text-align: center;
+        word-spacing: 8px;
+        max-width: 90%;
+    }
+    
+    .description {
+        font-size: 1.2rem;
+    }
+    
+    .botones a {
+        width: 150px;
+        height: 135px;
+    }
+    
+    .botones a::before,
+    .botones a::after {
+        width: 75px;
+        height: 112px;
+    }
+    
+    .botones a::before {
+        left: 75px;
+    }
+    
+    .botones a span {
+        font-size: 1rem;
+    }
+}
+
+@media screen and (max-width: 374px) {
+    .greetings {
+        font-size: 1.4rem;
+    }
+    
+    .description {
+        font-size: 1rem;
+    }
+    
+    .botones a {
+        width: 130px;
+        height: 120px;
+    }
+    
+    .botones a::before,
+    .botones a::after {
+        width: 65px;
+        height: 98px;
+    }
+    
+    .botones a::before {
+        left: 65px;
+    }
+    
+    .botones a span {
+        font-size: 0.9rem;
+    }
+}
